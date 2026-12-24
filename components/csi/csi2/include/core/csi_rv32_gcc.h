@@ -67,7 +67,7 @@
  */
 __ALWAYS_STATIC_INLINE void __enable_irq(void)
 {
-    __ASM volatile("csrs mstatus, 8");
+    __ASM volatile("csrs mstatus, 8" : : : "memory");
 }
 
 /**
@@ -77,7 +77,7 @@ __ALWAYS_STATIC_INLINE void __enable_irq(void)
  */
 __ALWAYS_STATIC_INLINE void __disable_irq(void)
 {
-    __ASM volatile("csrc mstatus, 8");
+    __ASM volatile("csrc mstatus, 8" : : : "memory");
 }
 
 /**
@@ -123,7 +123,7 @@ __ALWAYS_STATIC_INLINE uint32_t __get_MSTATUS(void)
  */
 __ALWAYS_STATIC_INLINE void __set_MSTATUS(uint32_t mstatus)
 {
-    __ASM volatile("csrw mstatus, %0" : : "r"(mstatus));
+    __ASM volatile("csrw mstatus, %0" : : "r"(mstatus) : "memory");
 }
 
 /**
